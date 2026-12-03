@@ -1,5 +1,5 @@
 // HieroKeyboard offline cache: app files first, Google Fonts cached on first use
-const APP = 'hierokb-app-v1', FONTS = 'hierokb-fonts-v1';
+const APP = 'hierokb-app-v2', FONTS = 'hierokb-fonts-v1';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(APP).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== APP && k !== FONTS).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
